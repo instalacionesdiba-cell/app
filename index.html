@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App Diba</title>
+<meta name="theme-color" content="#0d1a3d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="App Diba">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  html,body{margin:0;height:100%;background:#0d1a3d;overflow:hidden}
+  #top{position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#0d1a3d}
+  #bot{position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom);background:#fff}
+  iframe{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);
+    width:100%;height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;background:#fff}
+  #carga{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#fff;
+    font:16px system-ui,sans-serif;color:#0d1a3d;transition:opacity .3s}
+  #carga img{width:160px;height:160px}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbwWBZ9W53vP33iDb1uJe21Dkv74gbb95ueGJSclidpMZmyDEFuBWUQw4alV-UbMs6I2qw/exec"
+  allow="geolocation *; camera *; clipboard-write *" title="App Diba"></iframe>
+<div id="bot"></div>
+<div id="carga"><img src="icon-512.png" alt="Diba"><span>Cargando…</span></div>
+<script>
+  var c=document.getElementById('carga');
+  function quitar(){c.style.opacity=0;setTimeout(function(){c.remove()},300)}
+  document.getElementById('app').addEventListener('load',function(){setTimeout(quitar,600)});
+  setTimeout(quitar,8000);
+</script>
+</body>
+</html>
