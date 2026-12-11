@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="App Diba">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <style>
@@ -34,6 +35,16 @@
   function quitar(){c.style.opacity=0;setTimeout(function(){c.remove()},300)}
   document.getElementById('app').addEventListener('load',function(){setTimeout(quitar,600)});
   setTimeout(quitar,8000);
+  /* Guarda la sesión de la app aquí (la app instalada), para que no haya que volver a entrar */
+  var OK=/^https:\/\/n-[a-z0-9-]+-script\.googleusercontent\.com$/;
+  window.addEventListener('message',function(e){
+    if(!OK.test(e.origin)||!e.data||typeof e.data!=='object'||!e.data.diba)return;
+    var d=e.data;try{
+      if(d.diba==='set'&&typeof d.tok==='string'&&d.tok.length<200)localStorage.setItem('diba_tok',d.tok);
+      else if(d.diba==='del')localStorage.removeItem('diba_tok');
+      else if(d.diba==='get')e.source.postMessage({diba:'tok',tok:localStorage.getItem('diba_tok')||''},e.origin);
+    }catch(x){}
+  });
 </script>
 </body>
 </html>
