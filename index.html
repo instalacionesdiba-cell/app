@@ -17,8 +17,8 @@
   html,body{margin:0;height:100%;background:#0d1a3d;overflow:hidden}
   #top{position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#0d1a3d}
   #bot{position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom);background:#fff}
-  iframe{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);
-    width:100%;height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;background:#fff}
+  iframe{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:0;
+    width:100%;height:calc(100% - env(safe-area-inset-top));border:0;background:#fff}
   #carga{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#fff;
     font:16px system-ui,sans-serif;color:#0d1a3d;transition:opacity .3s}
   #carga img{width:160px;height:160px}
@@ -28,7 +28,6 @@
 <div id="top"></div>
 <iframe id="app" src="https://script.google.com/macros/s/AKfycbwWBZ9W53vP33iDb1uJe21Dkv74gbb95ueGJSclidpMZmyDEFuBWUQw4alV-UbMs6I2qw/exec"
   allow="geolocation *; camera *; clipboard-write *" title="App Diba"></iframe>
-<div id="bot"></div>
 <div id="carga"><img src="icon-512.png" alt="Diba"><span>Cargando…</span></div>
 <script>
   var c=document.getElementById('carga');
